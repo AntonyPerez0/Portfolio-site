@@ -1,4 +1,4 @@
-// GitHub activity: a year of real contributions as weekly bars, and the latest push.
+// GitHub activity: a year of real contributions as weekly bars, and the latest push (looked up at build time).
 // Desktop shows it beside the intro and phones further down, so every [data-activity] block is filled.
 // Each stays hidden unless the contribution data arrives, so a failed fetch leaves no empty box.
 const SVG = 'http://www.w3.org/2000/svg';
@@ -62,19 +62,13 @@ export async function startActivity(user) {
     return;
   }
 
-  try {
-    const res = await fetch(`https://api.github.com/users/${user}/repos?sort=pushed&per_page=10&type=owner`);
-    if (!res.ok) return;
-    const repo = (await res.json()).find((r) => !r.fork && !r.private && r.name.toLowerCase() !== user.toLowerCase());
-    if (!repo) return;
-    for (const block of blocks) {
-      const last = block.querySelector('[data-last]');
-      const a = Object.assign(document.createElement('a'), { href: repo.html_url, textContent: repo.name });
-      const time = Object.assign(document.createElement('time'), { dateTime: repo.pushed_at, textContent: ago(repo.pushed_at) });
-      last.append('Last push to ', a, ', ', time);
-      last.hidden = false;
-    }
-  } catch {
-    /* the bars already say enough */
+  // The latest push is written into the page at build time (vite.config.js); here it only
+  // turns the build-time date into "3 days ago". If the build could not look it up, the line stays hidden.
+  for (const block of blocks) {
+    const last = block.querySelector('[data-last]');
+    const time = last?.querySelector('time[datetime]');
+    if (!time || Number.isNaN(Date.parse(time.dateTime))) continue;
+    time.textContent = ago(time.dateTime);
+    last.hidden = false;
   }
 }

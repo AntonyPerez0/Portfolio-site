@@ -34,6 +34,9 @@ jobs:
         
       - name: Build
         run: npm run build
+        env:
+          # Read by vite.config.js in Node to look up the latest push; never written into the page.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         
       - name: Setup Pages
         uses: actions/configure-pages@v5
