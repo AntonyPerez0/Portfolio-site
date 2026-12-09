@@ -31,7 +31,7 @@ index.html             the whole page
 src/main.js            light and dark modes, copy-email button
 src/activity.js        GitHub contribution bars and latest push
 src/styles/            tokens.css, base.css and site.css
-public/work/           screenshots of each project (WebP, 800 and 1600 px)
+public/work/           screenshots of each project (WebP, 800 and 1600 px); the build adds a ?v= content hash to their URLs
 public/resume.pdf      the résumé (tagged PDF)
 scripts/tag-resume.py  adds the PDF tag tree to the pdfTeX résumé (needs pikepdf)
 public/llms.txt        plain-text summary for AI agents

@@ -1,5 +1,8 @@
 import { defineConfig } from 'vite'
 import { execSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
 const GITHUB_USER = 'AntonyPerez0'
 
@@ -36,6 +39,11 @@ const lastPush = () => (lastPushHtml ??= (async () => {
   }
 })())
 
+// Project screenshots in public/work/ keep their names, so each URL gets a hash of the file's
+// bytes (?v=…). A changed image gets a new URL and can be cached for a long time.
+const workDir = fileURLToPath(new URL('./public/work/', import.meta.url))
+const versioned = (file) => `./work/${file}?v=${createHash('sha256').update(readFileSync(workDir + file)).digest('hex').slice(0, 10)}`
+
 export default defineConfig({
   base: './',
   plugins: [{
@@ -45,6 +53,7 @@ export default defineConfig({
       handler: async (html) => html
         .replaceAll('%REV%', rev())
         .replaceAll('%LAST_PUSH%', await lastPush())
+        .replace(/\.\/work\/([\w-]+\.webp)(?![\w.?-])/g, (_, file) => versioned(file))
     }
   }]
 })
