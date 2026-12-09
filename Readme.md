@@ -10,7 +10,7 @@ A quiet, text-first design in the style of today's most admired engineer portfol
 - **Colors and type:** warm neutrals (Radix Sand) with light and dark modes. The page follows the system setting until the visitor picks one. Type is Inter, with Newsreader italic for a few phrases and Geist Mono for labels.
 
 Live details:
-- The Activity block draws the last year of real GitHub contributions as weekly bars (github-contributions-api.jogruber.de) and names the latest push (GitHub API). It sits beside the intro on desktop and lower down on phones, and stays hidden if the contribution service is unreachable.
+- The Activity block draws the last year of real GitHub contributions as weekly bars (github-contributions-api.jogruber.de) and names the latest push, which is looked up from the GitHub API at build time (visitors' browsers never call it; the line is left out if the lookup fails). It sits beside the intro on desktop and lower down on phones, and stays hidden if the contribution service is unreachable.
 - The footer prints the commit the page was built from.
 - `llms.txt` gives AI agents and recruiting tools a plain-text summary of the page.
 
